@@ -1,0 +1,9 @@
+nav_hidden = Hide from navigation
+nav_hidden_note = The page stays online and in its place, only the navigation leaves it out together with its subpages.
+nav_title = Title in the navigation
+nav_title_note = Short name in the menu if it should differ from the page name. Empty = page name.
+nav_link = Link in the navigation
+nav_link_note = The menu item leads to this page instead of the category, e.g. to a page in another section.
+nav_url = External address in the navigation
+nav_url_note = The menu item leads to this address (https://…). Takes precedence over “Link in the navigation”.
+nav_blank = Open link in a new window

@@ -1,0 +1,9 @@
+nav_hidden = Nicht in der Navigation zeigen
+nav_hidden_note = Die Seite bleibt online und an ihrer Stelle, nur die Navigation lässt sie samt Unterseiten weg.
+nav_title = Titel in der Navigation
+nav_title_note = Kurzer Name im Menü, wenn er vom Seitennamen abweichen soll. Leer = Seitenname.
+nav_link = Link in der Navigation
+nav_link_note = Der Menüpunkt führt auf diese Seite statt auf die Kategorie, z. B. auf eine Seite in einem anderen Bereich.
+nav_url = Externe Adresse in der Navigation
+nav_url_note = Der Menüpunkt führt auf diese Adresse (https://…). Hat Vorrang vor „Link in der Navigation“.
+nav_blank = Link in neuem Fenster öffnen
