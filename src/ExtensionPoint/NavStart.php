@@ -7,7 +7,7 @@ use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 /**
  * Start of a navigation without `start` (the default): the start of the current website, e.g. the subtree of a domain.
  * The subject is the start like `Nav::$start` – 0 is the root (without an extension), an empty list means no entries
- * (e.g. a single landing page). klxm/routes registers it for its websites.
+ * (e.g. a single landing page).
  *
  *     Extension::register(NavStart::class, static fn (NavStart $ep): int|array => MyDomains::mountId() ?? $ep->subject);
  *

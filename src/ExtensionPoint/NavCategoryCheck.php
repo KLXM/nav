@@ -8,7 +8,7 @@ use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 /**
  * Whether a category belongs into the navigation of the current page; extensions return `false` to leave it out with
  * its children. Unlike the core's `CategoryPermissionCheck` (permissions, everywhere) it only affects navigations –
- * e.g. klxm/routes leaves out the page trees of other websites, which are reachable but have their own menu.
+ * e.g. the page trees of other domains are left out, which are reachable but have their own menu.
  *
  *     Extension::register(NavCategoryCheck::class, static fn (NavCategoryCheck $ep): bool
  *         => $ep->subject && !MyDomains::isForeignRoot($ep->category->id));

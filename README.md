@@ -29,7 +29,7 @@ Inhaltsverzeichnis oder JSON für JavaScript – mit genau dem Markup, das dein 
 - [Metafelder für Redakteure](#metafelder-für-redakteure) – Menütitel, Link-Ziel, ausblenden
 - [Rezepte](#rezepte) – Hauptmenü, Handy-Menü, Seitennavigation, Brotkrumen, Sitemap, Sprachwechsel, JSON …
 - [Datensätze als Einträge](#datensätze-als-einträge)
-- [Mehrere Websites und Domains](#mehrere-websites-und-domains) – routes, yrewrite
+- [Mehrere Websites und Domains](#mehrere-websites-und-domains) – yrewrite
 - [Geschützte Bereiche](#geschützte-bereiche)
 - [Einfache Ausgaben](#einfache-ausgaben) – `NavMenu`, `NavBreadcrumb`
 - [Extension Points](#extension-points)
@@ -123,7 +123,7 @@ einfach eine weitere an.
 ### `start` – wo der Baum beginnt
 
 ```php
-new Nav();                    // Start der aktuellen Website: mit routes oder yrewrite deren Seitenbaum, sonst die oberste Ebene
+new Nav();                    // Start der aktuellen Website: mit yrewrite der Seitenbaum der Domain, sonst die oberste Ebene
 new Nav(start: 0);            // immer die oberste Ebene, auch bei mehreren Websites
 new Nav(start: 12);           // die Unterkategorien von Kategorie 12
 new Nav(start: [8, 9, 10]);   // genau diese Kategorien, in dieser Reihenfolge (z. B. ein Fußmenü)
@@ -531,7 +531,7 @@ echo '<ol class="sitemap">' . $sitemap->walk(static fn (NavItem $item, Closure $
     . ($item->hasChildren() ? '<ol>' . $children() . '</ol>' : '') . '</li>') . '</ol>';
 ```
 
-Die XML-Sitemap für Suchmaschinen liefern routes oder yrewrite; nav ist für die sichtbare Seite.
+Die XML-Sitemap für Suchmaschinen liefert yrewrite; nav ist für die sichtbare Seite.
 
 ### Auswahlfeld „Springe zu …“
 
@@ -641,13 +641,11 @@ fluid macht das für Datenlisten mit „Einträge im Menü zeigen“.
 ## Mehrere Websites und Domains
 
 `new Nav()` beginnt von selbst beim Seitenbaum der aktuellen Website, und die Seitenbäume der anderen fehlen im Menü –
-ohne eigenen Code, mit beiden AddOns für Adressen:
+ohne eigenen Code:
 
 - **[yrewrite](https://github.com/yakamara/yrewrite)** (Yakamara): Start ist der Startpunkt (`mount_id`) der aktuellen
   Domain, die Startpunkte der anderen Domains fehlen – wie `setStart(-1)` in navigation_array für REDAXO 5. nav meldet
   das selbst an, sobald yrewrite installiert ist.
-- **[routes](https://github.com/KLXM/routes)** (KLXM): Start ist der Startpunkt der aktuellen Website, eine einzelne
-  Seite (Landingpage) hat keine Navigation. routes meldet das an.
 
 ```php
 new Nav();          // Menü der aktuellen Website bzw. Domain
@@ -713,7 +711,7 @@ Jeder Eintrag einer Kategorie, nachdem er gebaut ist. Rückgabe: der Eintrag, au
 ### `NavStart`
 
 Start einer Navigation ohne `start`. Rückgabe wie die Option `start`; eine leere Liste bedeutet „keine Navigation“.
-Eigenschaften: `subject`, `articleId`, `languageId`. routes und yrewrite (über nav) registrieren ihn.
+Eigenschaften: `subject`, `articleId`, `languageId`. nav registriert ihn für yrewrite.
 
 ```php
 use Klxm\Nav\ExtensionPoint\NavStart;
@@ -728,8 +726,8 @@ public static function navStart(NavStart $ep): int|array
 ### `NavCategoryCheck`
 
 Gehört eine Kategorie in die Navigation der aktuellen Seite? `false` lässt sie samt Unterseiten weg. Anders als
-`CategoryPermissionCheck` des Cores (Rechte, überall) wirkt er nur auf Navigationen – routes und yrewrite lassen damit
-die Seitenbäume anderer Websites bzw. Domains weg. Eigenschaften: `subject`, `category`, `articleId`.
+`CategoryPermissionCheck` des Cores (Rechte, überall) wirkt er nur auf Navigationen – mit yrewrite bleiben damit
+die Seitenbäume anderer Domains weg. Eigenschaften: `subject`, `category`, `articleId`.
 
 ```php
 use Klxm\Nav\ExtensionPoint\NavCategoryCheck;
@@ -751,10 +749,10 @@ Der Core von REDAXO 6 bringt `CategoryNavigation` mit, den Nachfolger von `rex_n
 | Artikel, Datensätze | nein | `articles: true`, virtuelle Einträge |
 | Werkzeuge | – | `find()`, `branch()`, `siblings()`, `flatten()`, `prev()`/`next()` … |
 | Brotkrumen | HTML | Einträge, JSON-LD |
-| Mehrere Websites/Domains | nein | mit routes oder yrewrite von selbst |
+| Mehrere Websites/Domains | nein | mit yrewrite von selbst |
 
 nav baut auf den Mitteln des Cores auf: `Category::getChildren()`, `isPermitted()`, `isOnlineIncludingParents()`,
-`getClosestValue()`, Adressen über `getUrl()` (dort hängen routes und yrewrite).
+`getClosestValue()`, Adressen über `getUrl()` (dort hängt yrewrite).
 
 ## Leistung
 
@@ -769,8 +767,8 @@ nav baut auf den Mitteln des Cores auf: `Category::getChildren()`, `isPermitted(
 - **Offline:** Die Kategorie oder eine ihrer Eltern ist offline (oder `ignoreOffline: false` setzen).
 - **Rechte:** Ein Login-AddOn verweigert sie über `CategoryPermissionCheck`.
 - **Ausgeblendet:** „Nicht in der Navigation zeigen“ ist gesetzt (mit fluid: „nicht im Menü“ im Seitenbaum).
-- **Andere Website oder Domain:** Mit routes oder yrewrite zeigt das Menü nur den Seitenbaum der aktuellen Website bzw.
-  Domain; eine Landingpage (routes) hat keins. `start: 0` zeigt alles.
+- **Andere Website oder Domain:** Mit yrewrite zeigt das Menü nur den Seitenbaum der aktuellen
+  Domain. `start: 0` zeigt alles.
 - **Start ohne Unterkategorien:** `start: 12` liefert die *Unterkategorien* von 12 – für die Kategorie selbst
   `start: [12]`.
 - **Artikel statt Kategorien:** Seiten, die Artikel (keine Kategorien) sind, kommen nur mit `articles: true`.

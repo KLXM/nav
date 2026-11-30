@@ -42,7 +42,7 @@ use const JSON_UNESCAPED_UNICODE;
  *
  * Left out: offline categories (unless `ignoreOffline: false`), categories without permission (`Category::isPermitted()`
  * of the core, e.g. a login addon), categories that don't belong to this navigation ({@see NavCategoryCheck}, e.g. other
- * websites of klxm/routes) and categories marked „Nicht in der Navigation zeigen“ ({@see NavMeta}, unless `hidden: true`).
+ * domains of yrewrite) and categories marked „Nicht in der Navigation zeigen“ ({@see NavMeta}, unless `hidden: true`).
  *
  * The tree is built once per request for the same options (without own closures) – header, mobile menu, footer and
  * breadcrumb don't build it again.

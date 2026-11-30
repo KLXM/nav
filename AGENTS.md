@@ -2,8 +2,8 @@
 
 **klxm/nav** liefert die Navigation von REDAXO 6 als Baum typisierter Einträge (Kategorien, auf Wunsch Artikel,
 virtuelle Einträge für Datensätze) und Werkzeuge, ihn aufzulösen – **die Ausgabe ist Code des Projekts**. Composer:
-`klxm/nav`, verlangt nur `redaxo/core` ^6. Läuft ohne fluid; die Menüs der Kits in fluid plus bauen darauf auf, routes
-liefert Start und Ausschluss anderer Websites, für yrewrite übernimmt nav das selbst. Nachfolger von `klxm/navigation_array` (Konflikt in `composer.json`).
+`klxm/nav`, verlangt nur `redaxo/core` ^6. Läuft ohne fluid; die Menüs der Kits in fluid plus bauen darauf auf.
+Für yrewrite übernimmt nav Start und Ausschluss anderer Domains selbst. Nachfolger von `klxm/navigation_array` (Konflikt in `composer.json`).
 
 ## Grundsatz
 

@@ -17,7 +17,6 @@ use function in_array;
 /**
  * yrewrite (optional): the navigation starts at the mount point of the current domain and leaves out the mount points
  * of the other domains – like `setStart(-1)` of navigation_array in REDAXO 5. Without yrewrite both are no-ops.
- * klxm/routes registers the same for its websites; only one of the two is installed in a project.
  *
  * @internal
  */

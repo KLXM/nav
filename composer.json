@@ -1,6 +1,6 @@
 {
     "name": "klxm/nav",
-    "description": "Navigation für REDAXO 6 als Baum typisierter Einträge mit Werkzeugen zum Auflösen – Kategorien, Artikel, Datensätze, Brotkrumen und JSON-LD; die Ausgabe bleibt bei dir",
+    "description": "Navigation for REDAXO 6 as a tree of typed items with tools to resolve it – categories, articles, records, breadcrumbs and JSON-LD; the output stays yours",
     "homepage": "https://github.com/KLXM/nav",
     "type": "redaxo-addon",
     "license": "MIT",
@@ -35,7 +35,6 @@
         "klxm/navigation_array": "*"
     },
     "suggest": {
-        "klxm/routes": "Navigation per website (start and other websites)",
         "yakamara/yrewrite": "Navigation per domain (mount point and other domains)"
     },
     "autoload": {
