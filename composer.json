@@ -34,6 +34,10 @@
     "conflict": {
         "klxm/navigation_array": "*"
     },
+    "suggest": {
+        "klxm/routes": "Navigation per website (start and other websites)",
+        "yakamara/yrewrite": "Navigation per domain (mount point and other domains)"
+    },
     "autoload": {
         "psr-4": {
             "Klxm\\Nav\\": "src/"

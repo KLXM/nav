@@ -52,7 +52,7 @@ Alle Optionen sind benannte Argumente des Konstruktors (`Nav` ist `readonly`):
 
 | Option | Standard | Wirkung |
 |---|---|---|
-| `start` | `null` | `null` = Start der aktuellen Website (mit [routes](https://github.com/KLXM/routes) deren Seitenbaum, sonst oberste Ebene), `0` = oberste Ebene, eine ID = deren Unterkategorien, `[1, 5, 12]` = genau diese Kategorien |
+| `start` | `null` | `null` = Start der aktuellen Website (mit routes oder yrewrite deren Seitenbaum, sonst oberste Ebene), `0` = oberste Ebene, eine ID = deren Unterkategorien, `[1, 5, 12]` = genau diese Kategorien |
 | `depth` | `4` | Ebenen unterhalb der ersten (`0` = nur die erste) |
 | `activeOnly` | `false` | unterhalb der ersten Ebene nur der Zweig der aktuellen Seite (aufklappende Seitennavigation) |
 | `ignoreOffline` | `true` | Offline-Kategorien und -Artikel weglassen |
@@ -224,12 +224,19 @@ Extension::register(NavItemGenerated::class, static function (NavItemGenerated $
 Ist ein Datensatz die aktuelle Seite, wird seine Übersicht `active` (nicht `current`) – wie bei echten Unterseiten.
 fluid macht das so für Datenlisten mit „Einträge im Menü zeigen“.
 
-## Mehrere Websites
+## Mehrere Websites und Domains
 
-Mit [routes](https://github.com/KLXM/routes) beginnt `new Nav()` von selbst beim Seitenbaum der aktuellen Website, und die
-Seitenbäume der anderen Websites fehlen im Menü – ohne eigenen Code. Eine einzelne Seite (Landingpage) hat keine
-Navigation. Ohne routes übernehmen die Extension Points [`NavStart`](#navstart) und [`NavCategoryCheck`](#navcategorycheck)
-diese Aufgabe für eigene Lösungen.
+`new Nav()` beginnt von selbst beim Seitenbaum der aktuellen Website, und die Seitenbäume der anderen fehlen im Menü –
+ohne eigenen Code, mit beiden AddOns für Adressen:
+
+- **[yrewrite](https://github.com/yakamara/yrewrite)** (Yakamara): Start ist der Startpunkt (`mount_id`) der aktuellen
+  Domain, die Startpunkte der anderen Domains fehlen – wie `setStart(-1)` in navigation_array für REDAXO 5. nav meldet
+  das selbst an, sobald yrewrite installiert ist.
+- **[routes](https://github.com/KLXM/routes)** (KLXM): Start ist der Startpunkt der aktuellen Website, eine einzelne
+  Seite (Landingpage) hat keine Navigation. routes meldet das an.
+
+Für eigene Lösungen gibt es die Extension Points [`NavStart`](#navstart) und [`NavCategoryCheck`](#navcategorycheck).
+`start: 0` liefert immer den ganzen Baum.
 
 ## Einfache Ausgaben
 
@@ -269,14 +276,14 @@ Extension::register(NavItemGenerated::class, static fn (NavItemGenerated $ep): N
 
 ### `NavStart`
 
-Start einer Navigation ohne `start`: der Seitenbaum der aktuellen Website. routes registriert ihn. Rückgabe wie die Option
+Start einer Navigation ohne `start`: der Seitenbaum der aktuellen Website. routes registriert ihn, für yrewrite nav selbst. Rückgabe wie die Option
 `start`; eine leere Liste bedeutet: keine Navigation. Eigenschaften: `subject`, `articleId`, `languageId`.
 
 ### `NavCategoryCheck`
 
 Gehört eine Kategorie in die Navigation der aktuellen Seite? `false` lässt sie samt Unterseiten weg. Anders als
-`CategoryPermissionCheck` des Cores (Rechte, überall) wirkt er nur auf Navigationen – routes lässt damit die Seitenbäume
-anderer Websites weg. Eigenschaften: `subject`, `category`, `articleId`.
+`CategoryPermissionCheck` des Cores (Rechte, überall) wirkt er nur auf Navigationen – routes und yrewrite lassen damit
+die Seitenbäume anderer Websites bzw. Domains weg. Eigenschaften: `subject`, `category`, `articleId`.
 
 ## nav und der Core
 
@@ -289,7 +296,7 @@ Der Core von REDAXO 6 bringt `CategoryNavigation` mit, den Nachfolger von `rex_n
 | Daten je Eintrag | Callbacks ändern Attribute | `data`, `withData()`, Metafelder, eigene Felder |
 | Artikel, Datensätze | nein | `articles: true`, virtuelle Einträge |
 | Brotkrumen | HTML | Einträge, JSON-LD |
-| Mehrere Websites | nein | mit routes von selbst |
+| Mehrere Websites/Domains | nein | mit routes oder yrewrite von selbst |
 
 nav baut auf den Mitteln des Cores auf: `Category::getChildren()`, `isPermitted()`, `isOnlineIncludingParents()`,
 `getClosestValue()`, Adressen über `getUrl()` (dort hängt routes).
@@ -305,7 +312,8 @@ Seitenbäume: `depth` so klein wie nötig, `activeOnly` oder `branch()` für Sei
 - **Offline:** Kategorien und ihre Eltern müssen online sein (oder `ignoreOffline: false`).
 - **Rechte:** Ein Login-AddOn verweigert sie über `CategoryPermissionCheck`.
 - **Ausgeblendet:** „Nicht in der Navigation zeigen“ ist gesetzt (mit fluid: „nicht im Menü“ im Seitenbaum).
-- **Andere Website:** Mit routes zeigt das Menü nur den Seitenbaum der aktuellen Website; eine Landingpage hat keins.
+- **Andere Website oder Domain:** Mit routes oder yrewrite zeigt das Menü nur den Seitenbaum der aktuellen Website bzw.
+  Domain; eine Landingpage (routes) hat keins.
 - **Start:** `start` zeigt auf eine Kategorie ohne Unterkategorien – `depth: 0` und `start: [id]` zeigt sie selbst.
 
 ## Umstieg von navigation_array

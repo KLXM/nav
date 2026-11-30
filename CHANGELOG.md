@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-11-30
+
+- **yrewrite:** Ist yrewrite installiert, beginnt `new Nav()` beim Startpunkt (`mount_id`) der aktuellen Domain, und die Startpunkte der anderen Domains fehlen im Menü – wie `setStart(-1)` in navigation_array für REDAXO 5. Ohne yrewrite ändert sich nichts; mit routes kommt das wie bisher von routes.
+- `composer.json`: yrewrite und routes als Vorschläge.
+
 ## 1.0.0-beta.1 – 2026-11-30
 
 Erste Version – der Nachfolger von navigation_array für REDAXO 6 mit geschärfter Aufgabe: die Navigation als Baum

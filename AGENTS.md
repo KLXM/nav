@@ -3,7 +3,7 @@
 **klxm/nav** liefert die Navigation von REDAXO 6 als Baum typisierter Einträge (Kategorien, auf Wunsch Artikel,
 virtuelle Einträge für Datensätze) und Werkzeuge, ihn aufzulösen – **die Ausgabe ist Code des Projekts**. Composer:
 `klxm/nav`, verlangt nur `redaxo/core` ^6. Läuft ohne fluid; die Menüs der Kits in fluid plus bauen darauf auf, routes
-liefert Start und Ausschluss anderer Websites. Nachfolger von `klxm/navigation_array` (Konflikt in `composer.json`).
+liefert Start und Ausschluss anderer Websites, für yrewrite übernimmt nav das selbst. Nachfolger von `klxm/navigation_array` (Konflikt in `composer.json`).
 
 ## Grundsatz
 
@@ -18,7 +18,8 @@ liefert Start und Ausschluss anderer Websites. Nachfolger von `klxm/navigation_a
   `branch()`, `siblings()`, `prev()`, `next()`, `breadcrumb()`, `jsonLd()`, `toArray()`), `NavItem`, `NavCrumb`,
   `NavMeta` (`#[AsMetaSchema(MetaEntity::Category)]`: `nav_hidden`, `nav_title` (übersetzt), `nav_link`, `nav_url`,
   `nav_blank`), `NavCache` (Bäume je Aufruf, `@internal`), `NavAddon` (`#[AsExtension]`: Cache leeren bei Änderungen
-  der Struktur).
+  der Struktur), `NavYRewrite` (`#[AsExtension]`, nur mit yrewrite aktiv: Start = `mount_id` der aktuellen Domain,
+  andere Domains weglassen; yrewrite ist kein Pflichtpaket – nur innerhalb der Methoden ansprechen).
 - `src/ExtensionPoint/`: `NavItemGenerated`, `NavStart`, `NavCategoryCheck`.
 - `src/Component/`: `NavMenu`, `NavBreadcrumb` (`Renderable` mit `.view.php`).
 - `tests/Integration/` (PHPUnit gegen eine laufende Installation, ändert keine Daten), `lang/`, `docs/screenshots/`.
