@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-12-08
+
+- Ausführliche README: Begriffe, alle Optionen und Werkzeuge mit Beispielen, Rezepte (Menüs, Seitennavigation, Brotkrumen, Sitemap, Sprachumschalter, JSON), Datensätze, Websites, Rechte.
+- Composer-Angaben englisch, Hinweise auf das frühere routes entfernt.
+
 ## 1.0.0-beta.2 – 2026-11-30
 
 - **yrewrite:** Ist yrewrite installiert, beginnt `new Nav()` beim Startpunkt (`mount_id`) der aktuellen Domain, und die Startpunkte der anderen Domains fehlen im Menü – wie `setStart(-1)` in navigation_array für REDAXO 5. Ohne yrewrite ändert sich nichts; mit routes kommt das wie bisher von routes.
